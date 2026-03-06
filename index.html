@@ -12,10 +12,8 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
         body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #1e293b; }
-        .card-shadow { box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05); }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        input[type="checkbox"] { border-radius: 4px; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03), 0 8px 10px -6px rgba(0, 0, 0, 0.03); }
+        .inner-shadow { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02); }
     </style>
 </head>
 <body>
@@ -26,21 +24,20 @@
 
         const frameworkData = [
             { 
-                id: "feasibility", 
-                outcome: "Feasibility", 
+                id: "feasibility", outcome: "FEASIBILITY", 
                 definition: "The extent to which a new treatment, or an innovation, can be successfully carried out within a given agency or setting.", 
                 stakeholders: ["Technical experts", "Future implementers", "Future users (clinicians)"],
                 strategies: ["Semi-structured interviews", "Workflow Analysis", "Feasibility of Intervention Measure (FIM)", "Readiness Thinking Tool"],
                 topics: ["Practical capability for carrying out the design", "Resource availability (time/staffing/infrastructure)", "Training and skill sufficiency", "Competing demands and capacity constraints", "Perceived implementation burden"],
-                theme: { bg: "bg-white", border: "border-slate-200", accent: "bg-blue-400" } 
+                theme: { bg: "bg-white", border: "border-slate-100", dot: "bg-slate-900" } 
             },
-            { id: "acceptability", outcome: "Acceptability", definition: "The perception among implementation stakeholders that a given treatment, service, practice, or innovation is agreeable, palatable, or satisfactory.", stakeholders: ["SMEs", "Future implementers", "Patients"], strategies: ["TAM Scale", "AIM Measure", "Interviews"], topics: ["Ease of use", "User satisfaction", "Aesthetics"], theme: { bg: "bg-white", border: "border-slate-200", accent: "bg-emerald-400" } },
-            { id: "appropriateness", outcome: "Appropriateness", definition: "The perceived fit, relevance, or compatibility of the innovation for a given practice setting, provider, or consumer.", stakeholders: ["SMEs", "Clinicians", "Patients"], strategies: ["IAM Measure", "Field Observation"], topics: ["Setting fit", "Clinical relevance"], theme: { bg: "bg-white", border: "border-slate-200", accent: "bg-sky-400" } },
-            { id: "adoption", outcome: "Adoption", definition: "The intention, initial decision, or action to try or employ an innovation or evidence-based practice.", stakeholders: ["Clinicians", "Decision-makers"], strategies: ["Forecasting survey", "Interviews"], topics: ["Intent to use", "Decision factors"], theme: { bg: "bg-[#eef2f6]", border: "border-slate-300", accent: "bg-slate-400" } },
-            { id: "cost", outcome: "Implementation Cost", definition: "The cost impact of an implementation effort; depends on the intervention costs, strategy used, and location.", stakeholders: ["Managers", "Policy makers"], strategies: ["SIC/COINS Tool", "Economic Evaluation"], topics: ["Direct costs", "Indirect costs"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-400", accent: "bg-slate-500" } },
-            { id: "fidelity", outcome: "Fidelity", definition: "The degree to which an intervention was implemented as it was prescribed in the original protocol or intended.", stakeholders: ["Leadership", "Front-line users"], strategies: ["FIMP System", "Fidelity Scales"], topics: ["Adherence", "Dosage"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-400", accent: "bg-slate-500" } },
-            { id: "penetration", outcome: "Penetration", definition: "The integration of a practice within a service setting and its subsystems; intrinsically linked to context.", stakeholders: ["IT Personnel", "Managers"], strategies: ["NoMAD", "pCAT"], topics: ["Integration depth", "Usage rates"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-400", accent: "bg-slate-500" } },
-            { id: "sustainability", outcome: "Sustainability", definition: "The extent to which a newly implemented treatment is maintained or institutionalized within stable operations.", stakeholders: ["Leadership", "Financial decision-makers"], strategies: ["PRISM Assessment", "SOP Review"], topics: ["Long-term fit", "Maintenance"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-400", accent: "bg-slate-500" } }
+            { id: "acceptability", outcome: "ACCEPTABILITY", definition: "The perception among implementation stakeholders that a given treatment, service, practice, or innovation is agreeable, palatable, or satisfactory.", stakeholders: ["SMEs", "Future implementers", "Patients"], strategies: ["TAM Scale", "AIM Measure", "Interviews"], topics: ["Ease of use", "User satisfaction", "Aesthetics"], theme: { bg: "bg-white", border: "border-slate-100", dot: "bg-slate-900" } },
+            { id: "appropriateness", outcome: "APPROPRIATENESS", definition: "The perceived fit, relevance, or compatibility of the innovation for a given practice setting, provider, or consumer.", stakeholders: ["SMEs", "Clinicians", "Patients"], strategies: ["IAM Measure", "Field Observation"], topics: ["Setting fit", "Clinical relevance"], theme: { bg: "bg-white", border: "border-slate-100", dot: "bg-slate-900" } },
+            { id: "adoption", outcome: "ADOPTION", definition: "The intention, initial decision, or action to try or employ an innovation or evidence-based practice.", stakeholders: ["Clinicians", "Decision-makers"], strategies: ["Forecasting survey", "Interviews"], topics: ["Intent to use"], theme: { bg: "bg-[#eef2f6]", border: "border-slate-200", dot: "bg-slate-400" } },
+            { id: "cost", outcome: "IMPLEMENTATION COST", definition: "The cost impact of an implementation effort; depends on the intervention costs, strategy used, and location.", stakeholders: ["Managers", "Policy makers"], strategies: ["SIC/COINS Tool"], topics: ["Direct costs"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-300", dot: "bg-slate-500" } },
+            { id: "fidelity", outcome: "FIDELITY", definition: "The degree to which an intervention was implemented as it was prescribed in the original protocol or intended.", stakeholders: ["Leadership", "Users"], strategies: ["FIMP System"], topics: ["Adherence"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-300", dot: "bg-slate-500" } },
+            { id: "penetration", outcome: "PENETRATION", definition: "The integration of a practice within a service setting and its subsystems; intrinsically linked to context.", stakeholders: ["IT Personnel"], strategies: ["NoMAD"], topics: ["Integration depth"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-300", dot: "bg-slate-500" } },
+            { id: "sustainability", outcome: "SUSTAINABILITY", definition: "The extent to which a newly implemented treatment is maintained or institutionalized within stable operations.", stakeholders: ["Leadership"], strategies: ["PRISM Assessment"], topics: ["Long-term fit"], theme: { bg: "bg-[#e2e8f0]", border: "border-slate-300", dot: "bg-slate-500" } }
         ];
 
         const Icon = ({ name, size = 18, className = "" }) => <i data-lucide={name} className={className} style={{ width: size, height: size }}></i>;
@@ -48,65 +45,62 @@
         function App() {
             const [activeTab, setActiveTab] = useState("all");
             const [assessments, setAssessments] = useState({});
-            const [lastSaved, setLastSaved] = useState(null);
 
             useEffect(() => {
-                const saved = localStorage.getItem("mid_design_workbook");
+                const saved = localStorage.getItem("mid_eval_db");
                 if (saved) setAssessments(JSON.parse(saved));
                 lucide.createIcons();
             }, []);
 
             useEffect(() => { lucide.createIcons(); }, [activeTab]);
 
-            const saveToLocal = () => {
-                localStorage.setItem("mid_design_workbook", JSON.stringify(assessments));
-                setLastSaved(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-            };
-
             const updateField = (id, field, value) => {
-                setAssessments(prev => ({ ...prev, [id]: { ...prev[id], [field]: value } }));
+                const newAssessments = { ...assessments, [id]: { ...assessments[id], [field]: value } };
+                setAssessments(newAssessments);
+                localStorage.setItem("mid_eval_db", JSON.stringify(newAssessments));
             };
 
-            const toggleListItem = (id, listField, item) => {
-                const current = assessments[id]?.[listField] || [];
+            const toggleList = (id, listName, item) => {
+                const current = assessments[id]?.[listName] || [];
                 const updated = current.includes(item) ? current.filter(i => i !== item) : [...current, item];
-                updateField(id, listField, updated);
+                updateField(id, listName, updated);
             };
 
             return (
-                <div className="min-h-screen p-6 md:p-12 max-w-[1400px] mx-auto">
+                <div className="min-h-screen py-10 px-6 lg:px-20 max-w-[1280px] mx-auto">
                     {/* Header */}
-                    <header className="mb-10 flex flex-col md:flex-row justify-between items-start">
-                        <div>
-                            <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 mb-2">Mid-Design Evaluation Framework</h1>
-                            <p className="text-slate-500 font-medium text-[15px]">Structured decision-support for implementation outcomes.</p>
-                            <p className="text-slate-400 font-semibold text-xs mt-1 tracking-wide">@Chuwen Zheng</p>
-                        </div>
-                        <button className="mt-4 md:mt-0 flex items-center gap-2 px-6 py-2.5 bg-white border border-slate-200 rounded-xl font-bold text-[11px] uppercase tracking-widest hover:bg-slate-50 transition-all card-shadow">
+                    <div className="flex justify-between items-start mb-12">
+                        <header>
+                            <h1 className="text-4xl font-black text-slate-900 tracking-tight mb-2">Mid-Design Evaluation Framework</h1>
+                            <p className="text-slate-500 font-medium">Structured decision-support for implementation outcomes.</p>
+                            <p className="text-slate-400 font-bold text-xs mt-1">@Chuwen Zheng</p>
+                        </header>
+                        <button className="flex items-center gap-2 px-5 py-2.5 border border-slate-900 rounded-xl font-black text-[10px] uppercase tracking-widest bg-white hover:bg-slate-50 shadow-sm transition-all">
                             <Icon name="file-down" size={14} /> Export Report
                         </button>
-                    </header>
+                    </div>
 
-                    {/* Navbar */}
-                    <nav className="flex items-center bg-white p-1 rounded-[20px] shadow-sm border border-slate-100 mb-12 overflow-x-auto scrollbar-hide">
-                        <button onClick={() => setActiveTab("all")} className={`px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all ${activeTab === "all" ? "bg-[#1e293b] text-white shadow-lg" : "text-slate-400 hover:text-slate-600"}`}>Overview</button>
-                        {frameworkData.map(item => (
-                            <button key={item.id} onClick={() => setActiveTab(item.id)} className={`px-5 py-3 rounded-2xl text-[10px] font-bold uppercase tracking-widest whitespace-nowrap transition-all ${activeTab === item.id ? "text-[#1e293b] underline decoration-2 underline-offset-8" : "text-slate-400 hover:text-slate-600"}`}>{item.outcome}</button>
+                    {/* Navigation */}
+                    <nav className="bg-white p-1 rounded-2xl border border-slate-100 flex items-center mb-16 shadow-sm overflow-x-auto whitespace-nowrap scrollbar-hide">
+                        <button onClick={() => setActiveTab("all")} className={`px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === 'all' ? 'bg-[#1e293b] text-white' : 'text-slate-400 hover:text-slate-600'}`}>Overview</button>
+                        {frameworkData.map(d => (
+                            <button key={d.id} onClick={() => setActiveTab(d.id)} className={`px-5 py-2.5 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${activeTab === d.id ? 'text-slate-900' : 'text-slate-400 hover:text-slate-600'}`}>{d.outcome}</button>
                         ))}
                     </nav>
 
                     {activeTab === "all" ? (
-                        <div className="space-y-16 animate-in fade-in duration-700">
-                            {/* Outcome Cards Grid - 4 Columns */}
+                        <div className="space-y-16 animate-in fade-in duration-500">
+                            {/* Grid 4 columns */}
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                                 {frameworkData.map(item => (
                                     <div key={item.id} onClick={() => setActiveTab(item.id)} 
-                                         className={`p-10 rounded-[32px] border ${item.theme.border} ${item.theme.bg} cursor-pointer hover:-translate-y-1 transition-all card-shadow flex flex-col min-h-[280px]`}>
-                                        <h3 className="font-black text-[13px] uppercase tracking-[0.15em] flex items-center gap-3 mb-5">
-                                            <div className={`w-2.5 h-2.5 rounded-full ${item.theme.accent}`} /> {item.outcome}
-                                        </h3>
-                                        <p className="text-[13px] leading-[1.7] text-slate-500 italic mb-auto font-medium">"{item.definition}"</p>
-                                        <div className="text-[10px] font-black uppercase text-slate-300 flex items-center gap-2 mt-8 tracking-[0.2em]">
+                                         className={`p-10 rounded-[28px] border ${item.theme.border} ${item.theme.bg} cursor-pointer hover:scale-[1.02] transition-all card-shadow flex flex-col min-h-[260px]`}>
+                                        <div className="flex items-center gap-2 mb-4">
+                                            <div className={`w-2 h-2 rounded-full ${item.theme.dot}`} />
+                                            <h3 className="font-black text-[12px] uppercase tracking-[0.15em] text-slate-900">{item.outcome}</h3>
+                                        </div>
+                                        <p className="text-[12px] leading-relaxed text-slate-500 italic mb-auto">"{item.definition}"</p>
+                                        <div className="text-[9px] font-black uppercase text-slate-300 mt-8 tracking-widest flex items-center gap-1">
                                             Open Workbook <Icon name="chevron-right" size={12} />
                                         </div>
                                     </div>
@@ -114,160 +108,103 @@
                             </div>
 
                             {/* Interpretation Rule */}
-                            <div className="bg-white border border-slate-100 rounded-[48px] p-12 card-shadow">
-                                <h3 className="flex items-center gap-3 font-black text-xs uppercase tracking-[0.25em] mb-10 text-[#1e293b]">
-                                    <Icon name="bar-chart-2" size={18} /> Interpretation Rule
+                            <div className="bg-white border border-slate-100 rounded-[40px] p-12 card-shadow">
+                                <h3 className="flex items-center gap-3 font-black text-xs uppercase tracking-[0.2em] mb-10 text-[#1e293b]">
+                                    <Icon name="bar-chart-2" size={16} /> Interpretation Rule
                                 </h3>
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                                    <div className="p-10 rounded-[40px] border border-slate-50 bg-white">
-                                        <div className="w-6 h-6 rounded-full border-2 border-slate-200 mb-8" />
-                                        <p className="text-[13px] leading-relaxed text-slate-600">
-                                            <span className="font-bold text-slate-900 block mb-1 uppercase tracking-wider text-[11px]">White Backgrounds</span> 
-                                            refer to outcomes related to how the intervention itself is designed. These are <span className="font-bold text-slate-900 underline decoration-slate-200 underline-offset-4">directly measurable</span> in mid-design evaluation.
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div className="p-8 rounded-[32px] border border-slate-50 bg-white">
+                                        <div className="w-5 h-5 rounded-full bg-slate-900 mb-6" />
+                                        <p className="text-[12px] text-slate-600 leading-relaxed">
+                                            <span className="font-bold text-slate-900">White Backgrounds</span> refer to outcomes related to how the intervention itself is designed. These are <span className="font-bold text-slate-900">directly measurable</span> in mid-design evaluation.
                                         </p>
                                     </div>
-                                    <div className="p-10 rounded-[40px] border border-slate-100 bg-[#eef2f6]">
-                                        <div className="w-6 h-6 rounded-full bg-slate-400 opacity-60 mb-8" />
-                                        <p className="text-[13px] leading-relaxed text-slate-600">
-                                            <span className="font-bold text-slate-900 block mb-1 uppercase tracking-wider text-[11px]">Light Gray Backgrounds</span> 
-                                            refer to transitionary outcomes (Adoption) where intention and initial decision-making are assessed.
+                                    <div className="p-8 rounded-[32px] border border-slate-100 bg-[#eef2f6]">
+                                        <div className="w-5 h-5 rounded-full bg-slate-400 mb-6" />
+                                        <p className="text-[12px] text-slate-600 leading-relaxed">
+                                            <span className="font-bold text-slate-900">Light Gray Backgrounds</span> refer to transitionary outcomes (Adoption) where intention and initial decision-making are assessed.
                                         </p>
                                     </div>
-                                    <div className="p-10 rounded-[40px] border border-slate-200 bg-[#e2e8f0]">
-                                        <div className="w-6 h-6 rounded-full bg-[#1e293b] opacity-80 mb-8" />
-                                        <p className="text-[13px] leading-relaxed text-slate-600">
-                                            <span className="font-bold text-slate-900 block mb-1 uppercase tracking-wider text-[11px]">Darker Gray Backgrounds</span> 
-                                            refer to outcomes related to how the strategy is carried out and maintained. These are <span className="font-bold text-slate-900 italic">exploratory considerations</span> in mid-design.
+                                    <div className="p-8 rounded-[32px] border border-slate-200 bg-[#e2e8f0]">
+                                        <div className="w-5 h-5 rounded-full bg-slate-500 mb-6" />
+                                        <p className="text-[12px] text-slate-600 leading-relaxed">
+                                            <span className="font-bold text-slate-900">Darker Gray Backgrounds</span> refer to outcomes related to how the strategy is carried out and maintained. These are <span className="font-bold text-slate-900 italic">exploratory considerations</span> in mid-design.
                                         </p>
                                     </div>
                                 </div>
                             </div>
-
-                            <footer className="pt-12 pb-20 text-center">
-                                <p className="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300">
-                                    Mid-Design Implementation Workbook • IRB Protocol v1.0
-                                </p>
-                            </footer>
+                            <footer className="text-center pb-12"><p className="text-[9px] font-black uppercase tracking-[0.4em] text-slate-300">Mid-Design Implementation Workbook • IRB Protocol v1.0</p></footer>
                         </div>
                     ) : (
-                        <div className="bg-white rounded-[3rem] border border-slate-200 shadow-sm overflow-hidden p-16 animate-in slide-in-from-bottom-6 duration-700">
-                            {frameworkData.filter(f => f.id === activeTab).map(outcome => {
-                                const data = assessments[outcome.id] || {};
+                        <div className="bg-white rounded-[40px] border border-slate-200 p-12 lg:p-16 animate-in slide-in-from-bottom-4 duration-500 shadow-sm">
+                            {frameworkData.filter(f => f.id === activeTab).map(o => {
+                                const d = assessments[o.id] || {};
                                 return (
-                                    <div key={outcome.id}>
-                                        <button onClick={() => setActiveTab("all")} className="text-[11px] font-black uppercase text-slate-400 mb-10 hover:text-slate-600 flex items-center gap-2 tracking-[0.25em] transition-colors">
-                                            <Icon name="arrow-left" size={16} /> Back to Overview
+                                    <div key={o.id}>
+                                        <button onClick={() => setActiveTab("all")} className="text-[10px] font-black uppercase text-slate-400 mb-8 flex items-center gap-1 tracking-widest hover:text-slate-600 transition-colors">
+                                            <Icon name="arrow-left" size={14} /> Back to Overview
                                         </button>
-                                        
-                                        <div className="flex items-center gap-4 mb-6">
-                                            <div className={`w-4 h-4 rounded-full ${outcome.theme.accent}`} />
-                                            <h2 className="text-6xl font-black tracking-tighter text-slate-900">{outcome.outcome}</h2>
+                                        <div className="flex items-center gap-3 mb-4">
+                                            <div className={`w-3 h-3 rounded-full ${o.theme.dot}`} />
+                                            <h2 className="text-4xl font-black text-slate-900 tracking-tighter">{o.outcome}</h2>
                                         </div>
-                                        <p className="text-slate-500 italic text-xl mb-16 max-w-4xl leading-relaxed">"{outcome.definition}"</p>
-                                        
+                                        <p className="text-slate-500 italic text-base mb-16 max-w-3xl leading-relaxed">"{o.definition}"</p>
+
                                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-                                            {/* Left Column: Selections */}
-                                            <div className="lg:col-span-7 space-y-16">
-                                                {/* 1. Stakeholder Engagement */}
-                                                <section>
-                                                    <h4 className="font-black text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
-                                                        <Icon name="users" size={14} /> 1. Stakeholder Engagement
-                                                    </h4>
-                                                    <div className="space-y-3">
-                                                        {outcome.stakeholders.map(s => (
-                                                            <label key={s} className="flex items-center gap-5 p-5 bg-white border border-slate-100 rounded-2xl hover:border-slate-300 transition-all cursor-pointer shadow-sm">
-                                                                <input type="checkbox" checked={(data.stakeholders || []).includes(s)} onChange={() => toggleListItem(outcome.id, "stakeholders", s)} className="w-5 h-5 accent-slate-900" />
-                                                                <span className="text-[14px] font-bold text-slate-700">{s}</span>
-                                                            </label>
-                                                        ))}
-                                                        <div className="p-4 border border-dashed border-slate-200 rounded-2xl flex items-center gap-4 text-slate-400 text-xs font-bold uppercase tracking-widest">
-                                                            <Icon name="plus-circle" size={16} /> Others:
+                                            <div className="lg:col-span-7 space-y-12">
+                                                {/* Section Template */}
+                                                {[
+                                                    { num: "1. STAKEHOLDER ENGAGEMENT", list: o.stakeholders, key: "stakeholders", icon: "users" },
+                                                    { num: "2. EVALUATION STRATEGIES", list: o.strategies, key: "strategies", icon: "clipboard-list" },
+                                                    { num: "3. INTERVIEW TOPICS", list: o.topics, key: "topics", icon: "message-circle" }
+                                                ].map(section => (
+                                                    <section key={section.key}>
+                                                        <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
+                                                            <Icon name={section.icon} size={14} /> {section.num}
+                                                        </h4>
+                                                        <div className="space-y-3">
+                                                            {section.list.map(item => (
+                                                                <label key={item} className="flex items-center gap-4 p-5 rounded-2xl border border-slate-50 bg-white hover:border-slate-200 transition-all cursor-pointer shadow-sm inner-shadow">
+                                                                    <input type="checkbox" checked={(d[section.key] || []).includes(item)} onChange={() => toggleList(o.id, section.key, item)} className="w-5 h-5 accent-slate-900 rounded" />
+                                                                    <span className="text-[13px] font-bold text-slate-700">{item}</span>
+                                                                </label>
+                                                            ))}
+                                                            <div className="p-4 border border-dashed border-slate-200 rounded-2xl flex items-center gap-3 text-slate-300 text-[10px] font-black uppercase tracking-widest cursor-text">
+                                                                <Icon name="plus" size={14} /> Others:
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                </section>
-
-                                                {/* 2. Evaluation Strategies */}
-                                                <section>
-                                                    <h4 className="font-black text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
-                                                        <Icon name="clipboard-check" size={14} /> 2. Evaluation Strategies
-                                                    </h4>
-                                                    <div className="space-y-3">
-                                                        {outcome.strategies.map(s => (
-                                                            <label key={s} className="flex items-center gap-5 p-5 bg-white border border-slate-100 rounded-2xl hover:border-slate-300 transition-all cursor-pointer shadow-sm">
-                                                                <input type="checkbox" checked={(data.strategies || []).includes(s)} onChange={() => toggleListItem(outcome.id, "strategies", s)} className="w-5 h-5 accent-slate-900" />
-                                                                <span className="text-[14px] font-bold text-slate-700">{s}</span>
-                                                            </label>
-                                                        ))}
-                                                        <div className="p-4 border border-dashed border-slate-200 rounded-2xl flex items-center gap-4 text-slate-400 text-xs font-bold uppercase tracking-widest">
-                                                            <Icon name="plus-circle" size={16} /> Others:
-                                                        </div>
-                                                    </div>
-                                                </section>
-
-                                                {/* 3. Interview Topics */}
-                                                <section>
-                                                    <h4 className="font-black text-[11px] uppercase tracking-[0.2em] text-slate-400 mb-6 flex items-center gap-2">
-                                                        <Icon name="message-square" size={14} /> 3. Interview Topics
-                                                    </h4>
-                                                    <div className="space-y-3">
-                                                        {outcome.topics.map(t => (
-                                                            <label key={t} className="flex items-center gap-5 p-5 bg-white border border-slate-100 rounded-2xl hover:border-slate-300 transition-all cursor-pointer shadow-sm">
-                                                                <input type="checkbox" checked={(data.topics || []).includes(t)} onChange={() => toggleListItem(outcome.id, "topics", t)} className="w-5 h-5 accent-slate-900" />
-                                                                <span className="text-[14px] font-bold text-slate-700">{t}</span>
-                                                            </label>
-                                                        ))}
-                                                        <div className="p-4 border border-dashed border-slate-200 rounded-2xl flex items-center gap-4 text-slate-400 text-xs font-bold uppercase tracking-widest">
-                                                            <Icon name="plus-circle" size={16} /> Others:
-                                                        </div>
-                                                    </div>
-                                                </section>
+                                                    </section>
+                                                ))}
                                             </div>
 
-                                            {/* Right Column: Assessment Summary */}
+                                            {/* Summary Side */}
                                             <div className="lg:col-span-5">
-                                                <div className="sticky top-12 bg-[#f8fafc] p-12 rounded-[48px] border border-slate-100 shadow-xl space-y-10">
-                                                    <h4 className="font-black text-[11px] uppercase tracking-[0.25em] text-slate-400 mb-2 flex items-center gap-2">
-                                                        <Icon name="star" size={14} /> 4. Assessment Summary
+                                                <div className="sticky top-8 bg-[#f8fafc] p-10 rounded-[40px] border border-slate-100 shadow-xl space-y-8">
+                                                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
+                                                        <Icon name="star" size={14} /> 4. ASSESSMENT SUMMARY
                                                     </h4>
-                                                    
                                                     <div>
-                                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Overall Rating</label>
+                                                        <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 block mb-4">Overall Rating</label>
                                                         <div className="flex gap-2">
-                                                            {["Low", "Moderate", "High"].map(r => (
-                                                                <button key={r} onClick={() => updateField(outcome.id, "rating", r)} 
-                                                                    className={`flex-1 py-4 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] border-2 transition-all ${data.rating === r ? "bg-[#1e293b] text-white border-[#1e293b] shadow-lg" : "bg-white text-slate-300 border-slate-100 hover:border-slate-200"}`}>
+                                                            {["LOW", "MODERATE", "HIGH"].map(r => (
+                                                                <button key={r} onClick={() => updateField(o.id, "rating", r)} 
+                                                                    className={`flex-1 py-4 rounded-2xl text-[10px] font-black tracking-widest border-2 transition-all ${d.rating === r ? "bg-[#1e293b] text-white border-[#1e293b]" : "bg-white text-slate-300 border-slate-100 hover:border-slate-200"}`}>
                                                                     {r}
                                                                 </button>
                                                             ))}
                                                         </div>
                                                     </div>
-
                                                     <div>
-                                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Key Barriers</label>
-                                                        <textarea 
-                                                            className="w-full h-32 p-6 border-2 border-slate-100 rounded-[24px] focus:border-slate-900 focus:ring-0 transition-all text-sm font-medium leading-relaxed bg-white" 
-                                                            value={data.barriers || ""} 
-                                                            onChange={(e) => updateField(outcome.id, "barriers", e.target.value)} 
-                                                            placeholder="Note hurdles discovered..." 
-                                                        />
+                                                        <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 block mb-4">Key Barriers</label>
+                                                        <textarea value={d.barriers || ""} onChange={(e) => updateField(o.id, "barriers", e.target.value)} className="w-full h-32 p-6 rounded-[24px] border-2 border-slate-100 focus:border-slate-900 focus:ring-0 text-sm font-medium bg-white" placeholder="Describe barriers..." />
                                                     </div>
-
                                                     <div>
-                                                        <label className="block text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4">Design Modifications</label>
-                                                        <textarea 
-                                                            className="w-full h-32 p-6 border-2 border-slate-100 rounded-[24px] focus:border-slate-900 focus:ring-0 transition-all text-sm font-medium leading-relaxed bg-white" 
-                                                            value={data.modifications || ""} 
-                                                            onChange={(e) => updateField(outcome.id, "modifications", e.target.value)} 
-                                                            placeholder="Note planned changes..." 
-                                                        />
+                                                        <label className="text-[9px] font-black uppercase tracking-widest text-slate-400 block mb-4">Design Modifications</label>
+                                                        <textarea value={d.modifications || ""} onChange={(e) => updateField(o.id, "modifications", e.target.value)} className="w-full h-32 p-6 rounded-[24px] border-2 border-slate-100 focus:border-slate-900 focus:ring-0 text-sm font-medium bg-white" placeholder="Planned changes..." />
                                                     </div>
-                                                    
-                                                    <div className="pt-4">
-                                                        <button onClick={saveToLocal} className="w-full py-6 bg-[#1e293b] text-white rounded-[28px] font-black text-xs uppercase tracking-[0.3em] hover:bg-slate-800 transition shadow-2xl active:scale-95 flex items-center justify-center gap-3">
-                                                            <Icon name="save" size={16} /> Save Progress
-                                                        </button>
-                                                        {lastSaved && <p className="text-center text-[9px] text-slate-400 mt-5 uppercase font-black tracking-[0.25em]">Last synced at {lastSaved}</p>}
-                                                    </div>
+                                                    <button className="w-full py-5 bg-[#1e293b] text-white rounded-[24px] font-black text-[11px] uppercase tracking-[0.2em] shadow-lg flex items-center justify-center gap-2 hover:bg-slate-800 active:scale-[0.98] transition-all">
+                                                        <Icon name="save" size={14} /> Save Progress
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
